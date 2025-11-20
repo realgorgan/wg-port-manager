@@ -47,6 +47,28 @@ cat << "EOF"
 EOF
 echo -e "${NC}"
 
+# Download the main script
+SCRIPT_URL="https://github.com/realgorgan/wg-port-manager/raw/refs/heads/main/wg-port-manager.sh"
+TEMP_SCRIPT="/tmp/wg-port-manager.sh"
+
+print_info "Downloading wg-port-manager script..."
+if command -v curl &> /dev/null; then
+    curl -fsSL "$SCRIPT_URL" -o "$TEMP_SCRIPT"
+elif command -v wget &> /dev/null; then
+    wget -q "$SCRIPT_URL" -O "$TEMP_SCRIPT"
+else
+    print_error "Neither curl nor wget found. Please install one of them."
+    exit 1
+fi
+
+if [[ ! -f "$TEMP_SCRIPT" ]]; then
+    print_error "Failed to download wg-port-manager.sh"
+    exit 1
+fi
+
+chmod +x "$TEMP_SCRIPT"
+print_success "Script downloaded successfully"
+
 # Detect WireGuard interface
 print_info "Detecting WireGuard configuration..."
 
@@ -127,8 +149,8 @@ print_info "Installing wg-port-manager..."
 INSTALL_DIR="/usr/local/bin"
 SCRIPT_PATH="$INSTALL_DIR/wg-port-manager"
 
-# Copy script
-cp wg-port-manager.sh "$SCRIPT_PATH"
+# Copy script from temp location
+cp "$TEMP_SCRIPT" "$SCRIPT_PATH"
 chmod +x "$SCRIPT_PATH"
 
 # Create environment configuration
@@ -233,7 +255,7 @@ print_success "Bash completion installed"
 # Print summary
 echo ""
 echo -e "${GREEN}╔════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${GREEN}║                 Installation Complete!                    ║${NC}"
+echo -e "${GREEN}║                 Installation Complete!                     ║${NC}"
 echo -e "${GREEN}╚════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 print_info "Configuration:"
