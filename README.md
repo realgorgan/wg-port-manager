@@ -12,9 +12,10 @@ Comprehensive port forwarding management for WireGuard clients behind CGNAT.
 
 ## Installation
 
+One-line install (downloads and runs automatically):
+
 ```bash
-chmod +x install.sh wg-port-manager.sh
-sudo ./install.sh
+curl -fsSL https://github.com/realgorgan/wg-port-manager/raw/refs/heads/main/install.sh | sudo bash
 ```
 
 The installer auto-detects your WireGuard and external interfaces, installs dependencies, and sets up the systemd service.
